@@ -1,0 +1,22 @@
+{
+  "name": "fruits-atangana",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Vitrine de vente de fruits avec commande via WhatsApp",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "lucide-vue-next": "^1.0.0",
+    "vue": "^3.4.38",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.3",
+    "vite": "^5.4.3"
+  }
+}

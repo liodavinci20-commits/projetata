@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Orange",
+    "price": 1000,
+    "unit": "le kg",
+    "icon": "Citrus",
+    "image": "/images/orange.png",
+    "contain": true,
+    "color": "#fff3e0",
+    "description": "Oranges juteuses, fraîchement cueillies et gorgées de jus.",
+    "available": true
+  },
+  {
+    "id": 2,
+    "name": "Raisins",
+    "price": 2500,
+    "unit": "le kg",
+    "icon": "Grape",
+    "image": "/images/grapes.png",
+    "contain": true,
+    "color": "#f3e9f7",
+    "description": "Grappes de raisins sucrés, parfaits pour le dessert.",
+    "available": true
+  },
+  {
+    "id": 3,
+    "name": "Goyave",
+    "price": 1500,
+    "unit": "le kg",
+    "icon": "Apple",
+    "image": "/images/gauva.png",
+    "contain": true,
+    "color": "#eef6e6",
+    "description": "Goyaves parfumées, riches en vitamine C.",
+    "available": true
+  },
+  {
+    "id": 4,
+    "name": "Mangue",
+    "price": 1500,
+    "unit": "le kg",
+    "icon": "Citrus",
+    "color": "#FCEFB4",
+    "description": "Mangues sucrées et juteuses, mûries au soleil.",
+    "available": true
+  },
+  {
+    "id": 5,
+    "name": "Banane douce",
+    "price": 1000,
+    "unit": "le régime",
+    "icon": "Banana",
+    "color": "#FFF3C4",
+    "description": "Bananes douces du terroir, idéales au petit-déjeuner.",
+    "available": true
+  },
+  {
+    "id": 6,
+    "name": "Ananas",
+    "price": 1200,
+    "unit": "la pièce",
+    "icon": "LeafyGreen",
+    "color": "#FBE6A2",
+    "description": "Ananas pain de sucre, parfumé et bien mûr.",
+    "available": true
+  },
+  {
+    "id": 7,
+    "name": "Avocat",
+    "price": 2000,
+    "unit": "le kg",
+    "icon": "Leaf",
+    "color": "#DCE7B8",
+    "description": "Avocats crémeux, parfaits à tartiner.",
+    "available": true
+  },
+  {
+    "id": 8,
+    "name": "Safou (Atanga)",
+    "price": 1800,
+    "unit": "le kg",
+    "icon": "Cherry",
+    "color": "#CFE0D0",
+    "description": "Le fameux safou local, fondant après cuisson.",
+    "available": true
+  },
+  {
+    "id": 9,
+    "name": "Pastèque",
+    "price": 2500,
+    "unit": "la pièce",
+    "icon": "Citrus",
+    "color": "#F8C6C6",
+    "description": "Pastèque rafraîchissante, sucrée à cœur.",
+    "available": true
+  }
+]
