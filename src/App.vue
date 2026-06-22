@@ -9,11 +9,7 @@ import CartDrawer from './components/CartDrawer.vue'
   <AppHeader />
 
   <main>
-    <RouterView v-slot="{ Component }">
-      <transition name="page" mode="out-in">
-        <component :is="Component" />
-      </transition>
-    </RouterView>
+    <RouterView />
   </main>
 
   <AppFooter />
