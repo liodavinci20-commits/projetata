@@ -2,15 +2,16 @@
 import { computed, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
-  Leaf,
+  Store,
+  ShoppingBasket,
+  ClipboardList,
   Truck,
+  Leaf,
   Sparkles,
   Heart,
-  ShoppingBasket,
   ArrowRight,
   Plus,
 } from 'lucide-vue-next'
-import IconWhatsapp from '../components/IconWhatsapp.vue'
 import ProductCard from '../components/ProductCard.vue'
 import { useProducts } from '../composables/useProducts'
 import { useCart } from '../composables/useCart'
@@ -23,15 +24,19 @@ const { add } = useCart()
 const { openCart } = useUi()
 
 const featured = computed(() => products.value.slice(0, 4))
-const waLink = computed(
-  () => `https://wa.me/${config.whatsappNumber.replace(/[^0-9]/g, '')}`,
-)
 
-const features = [
-  { icon: Leaf, title: 'Fraîcheur garantie', text: 'Des fruits cueillis et sélectionnés chaque jour au marché.' },
-  { icon: Truck, title: 'Livraison partout', text: 'Où que vous soyez, on vous livre. La distance n’est plus un problème.' },
-  { icon: IconWhatsapp, title: 'Commande facile', text: 'Choisissez, ajoutez au panier et finalisez en un clic sur WhatsApp.' },
-  { icon: Sparkles, title: 'Mélanges sur-mesure', text: 'Des paniers gourmands composés pour tous les goûts et toutes les envies.' },
+const howSteps = [
+  { n: 1, icon: Store, title: 'Choisis ton vendeur', text: 'Un vendeur de fruits proche de chez toi, dans ton quartier.' },
+  { n: 2, icon: ShoppingBasket, title: 'Compose ta gamelle', text: 'Sélectionne tes fruits et ajuste les quantités au poids.' },
+  { n: 3, icon: ClipboardList, title: 'Valide ta commande', text: 'Vérifie ton récapitulatif et confirme en un clic.' },
+  { n: 4, icon: Truck, title: 'Reçois ta livraison', text: 'Livré demain entre 8h et 12h, où que tu sois.' },
+]
+
+const atouts = [
+  { icon: Leaf, title: '100% frais', text: 'Fruits de qualité, sélectionnés chaque jour.' },
+  { icon: Sparkles, title: 'Sans conservateurs', text: 'Aucun additif — juste des fruits.' },
+  { icon: Heart, title: 'Sain & délicieux', text: 'Bon pour ta santé et tes papilles.' },
+  { icon: Truck, title: 'Livraison express', text: 'Demain chez toi, sans bouger.' },
 ]
 
 const mixIcons = { Sparkles, Heart, Leaf }
@@ -49,50 +54,72 @@ onMounted(load)
   <section class="hero">
     <div class="hero__inner container">
       <div class="hero__detail">
-        <span class="hero__eyebrow">Bienvenue chez {{ config.storeName }}</span>
-        <h1>Des fruits frais,<br />livrés où que vous soyez</h1>
+        <span class="hero__eyebrow">Compose ta gamelle, on s'occupe du reste !</span>
+        <h1>Tes fruits préférés,<br />mélangés à ta façon</h1>
         <p>
-          {{ config.storeName }} rapproche les meilleurs fruits du marché de votre table.
-          Commandez en quelques clics et recevez votre commande, peu importe la distance.
+          {{ config.storeName }} te met en relation avec des vendeurs de fruits
+          près de chez toi. Choisis ton vendeur, compose ta gamelle au gramme près,
+          et reçois-la dès demain.
         </p>
         <div class="hero__actions">
-          <RouterLink to="/fruits" class="btn-orange">
-            Découvrir nos fruits <ArrowRight :size="18" />
+          <RouterLink to="/composer" class="btn-orange">
+            Compose ta gamelle <ArrowRight :size="18" />
           </RouterLink>
-          <a :href="waLink" target="_blank" rel="noopener" class="btn-dark">
-            <IconWhatsapp :size="18" /> Nous écrire
-          </a>
+          <a href="#howto" class="btn-dark">Comment ça marche</a>
         </div>
       </div>
       <img src="/images/mixora-logo.jpg" alt="Logo Mixora" class="hero__img" />
     </div>
   </section>
 
-  <!-- Ce que nous faisons -->
-  <section class="section">
+  <!-- Comment ça marche -->
+  <section id="howto" class="section">
     <div class="container">
-      <h2 class="section__heading">Ce que nous faisons</h2>
+      <h2 class="section__heading">Comment ça marche ?</h2>
       <p class="section__subtitle">
-        Une vente de fruits pensée pour vous simplifier la vie — du verger jusqu'à votre porte.
+        Commander ta gamelle de fruits frais n'a jamais été aussi simple — en 4 étapes.
       </p>
       <div class="features">
-        <div v-for="f in features" :key="f.title" class="feature-card">
+        <div v-for="s in howSteps" :key="s.n" class="feature-card">
+          <span class="step-num">{{ s.n }}</span>
           <div class="icon-circle">
-            <component :is="f.icon" :size="28" />
+            <component :is="s.icon" :size="28" />
           </div>
-          <h3>{{ f.title }}</h3>
-          <p>{{ f.text }}</p>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </div>
+      </div>
+      <div class="center-cta">
+        <RouterLink to="/composer" class="btn-orange">
+          Commencer ma gamelle <ArrowRight :size="18" />
+        </RouterLink>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atouts -->
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="section__heading">Pourquoi Mixora ?</h2>
+      <p class="section__subtitle">Des fruits sains, livrés vite, au meilleur de leur fraîcheur.</p>
+      <div class="features">
+        <div v-for="a in atouts" :key="a.title" class="feature-card">
+          <div class="icon-circle">
+            <component :is="a.icon" :size="28" />
+          </div>
+          <h3>{{ a.title }}</h3>
+          <p>{{ a.text }}</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Nos mélanges -->
-  <section class="section section--alt">
+  <!-- Mélanges prêts -->
+  <section class="section">
     <div class="container">
-      <h2 class="section__heading">Nos mélanges de fruits</h2>
+      <h2 class="section__heading">Nos gamelles toutes prêtes</h2>
       <p class="section__subtitle">
-        Des paniers composés avec soin pour varier les plaisirs. Ajoutez-les au panier en un clic.
+        Pas le temps de composer ? Choisis un de nos mélanges déjà préparés.
       </p>
       <div class="mixes">
         <article v-for="mix in mixes" :key="mix.id" class="mix-card">
@@ -118,10 +145,10 @@ onMounted(load)
   </section>
 
   <!-- Aperçu fruits -->
-  <section class="section">
+  <section class="section section--alt">
     <div class="container">
-      <h2 class="section__heading">Les plus demandés</h2>
-      <p class="section__subtitle">Un aperçu de notre sélection du moment.</p>
+      <h2 class="section__heading">Les fruits du moment</h2>
+      <p class="section__subtitle">Un aperçu de ce que tu peux mettre dans ta gamelle.</p>
       <div class="grid">
         <ProductCard v-for="p in featured" :key="p.id" :product="p" @add="add(p)" />
       </div>
@@ -141,9 +168,9 @@ onMounted(load)
   <!-- CTA -->
   <section class="cta">
     <div class="container cta__inner">
-      <h2>Prêt à vous régaler ?</h2>
-      <p>Passez commande maintenant, on s'occupe du reste.</p>
-      <RouterLink to="/fruits" class="btn-orange">Commander des fruits <ArrowRight :size="18" /></RouterLink>
+      <h2>Prêt à te régaler ?</h2>
+      <p>Compose ta gamelle maintenant, on s'occupe du reste.</p>
+      <RouterLink to="/composer" class="btn-orange">Compose ta gamelle <ArrowRight :size="18" /></RouterLink>
     </div>
   </section>
 </template>

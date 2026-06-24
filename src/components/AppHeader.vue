@@ -20,6 +20,7 @@ const menuOpen = ref(false)
 
       <nav class="nav">
         <RouterLink to="/">Accueil</RouterLink>
+        <RouterLink to="/composer">Compose ta gamelle</RouterLink>
         <RouterLink to="/fruits">Nos fruits</RouterLink>
         <RouterLink to="/contact">Contact</RouterLink>
       </nav>
@@ -44,6 +45,7 @@ const menuOpen = ref(false)
     <transition name="fade">
       <nav v-if="menuOpen" class="nav-mobile">
         <RouterLink to="/" @click="menuOpen = false">Accueil</RouterLink>
+        <RouterLink to="/composer" @click="menuOpen = false">Compose ta gamelle</RouterLink>
         <RouterLink to="/fruits" @click="menuOpen = false">Nos fruits</RouterLink>
         <RouterLink to="/contact" @click="menuOpen = false">Contact</RouterLink>
       </nav>

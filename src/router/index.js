@@ -2,9 +2,11 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import FruitsView from '../views/FruitsView.vue'
 import ContactView from '../views/ContactView.vue'
+import GamelleView from '../views/GamelleView.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomeView, meta: { title: 'Accueil' } },
+  { path: '/composer', name: 'composer', component: GamelleView, meta: { title: 'Compose ta gamelle' } },
   { path: '/fruits', name: 'fruits', component: FruitsView, meta: { title: 'Nos fruits' } },
   { path: '/contact', name: 'contact', component: ContactView, meta: { title: 'Contact' } },
   // Redirige toute URL inconnue vers l'accueil
